@@ -15,6 +15,9 @@ select{padding:0 10px;font-size:16px;font-weight:600}
 button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1f7fc0;outline-offset:3px}
 .go{background:var(--sun);color:var(--deep);box-shadow:0 4px 0 #d39a0e}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 #d39a0e}
+input:not([type=checkbox]):not([type=radio]){font:inherit;font-weight:500;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:14px;min-height:46px;padding:0 16px;width:100%}
+input::placeholder{color:var(--dim);opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:14px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--soft)}a.go{background:var(--sun);color:var(--deep)}
 svg.wd{width:38px!important}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
@@ -50,6 +53,8 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
 .midi.on{background:#fff!important}.midi.on svg{color:#1f9d57}
 #show{display:block;width:100%;height:clamp(230px,34vw,370px);border-radius:24px 24px 0 0;background:#0c2a33}
 #lib main{max-width:1240px;margin:auto;padding:28px 24px 56px}
+#tools{display:flex;gap:12px;margin-bottom:16px}#q{flex:1}#add2{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#none{color:var(--dim);margin:0;grid-column:1/-1}
 #filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}#filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))}
 .song{display:block;align-self:start;text-align:left;background:none;padding:0;border-radius:20px;font-weight:500;line-height:1.3}
@@ -67,7 +72,7 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
 </style>
 <section id="lib">
 <div id="hero"><div><div class="hl"><button class="midi"><svg class="i"><use href="#i-piano"/></svg><span class="mt">Connect piano</span></button><h1 id="hh">Learn a song, one small step at a time</h1><p id="hp">Watch it, try one hand, then put both hands together. The music waits for you.</p><button class="go" id="hgo">Start with Ode to Joy</button></div><canvas id="show" aria-hidden="true"></canvas></div></div>
-<main><div id="filt" role="group" aria-label="Show"></div><p id="msg" role="status" hidden></p><div id="shelves"></div></main>
+<main><div id="tools"><input type="search" id="q" placeholder="Search songs" aria-label="Search songs" autocomplete="off"><button class="go" id="add2"><svg class="i"><use href="#i-plus"/></svg>Add songs</button></div><div id="filt" role="group" aria-label="Show"></div><p id="msg" role="status" hidden></p><div id="shelves"></div></main>
 </section>
 
 <style>
@@ -84,7 +89,7 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
 #lv input{position:absolute;left:14px;top:13px;width:20px;height:20px;margin:0;accent-color:#c98a06}
 #lv b{display:block;font-weight:700}#lv span{display:block;font-size:14px;line-height:1.4;color:var(--dim)}
 #trk{display:grid;gap:8px}#trk label{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;font-weight:600}#trk select{background:var(--bg)}
-#trk .row{display:flex;gap:8px;flex-wrap:wrap}#trk button{background:var(--bg)}
+#trk .row{display:flex;gap:8px;flex-wrap:wrap}#trk button,#trk .btn{background:var(--bg)}
 #main{overflow:auto;padding:22px 26px 40px}
 #top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
 #top h3{flex:1 1 200px;font-size:25px}
@@ -104,7 +109,7 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
 <section id="song" hidden>
 <div id="side"><button class="ib" id="toLib"><svg class="i"><use href="#i-back"/></svg>All songs</button><div class="cv" id="sc"></div><div><h2 id="sn"></h2><p id="sb"></p></div>
 <fieldset id="lv"></fieldset>
-<div id="trk" hidden><label>Right hand<select id="trR"></select></label><label>Left hand<select id="trL"></select></label><div class="row"><button id="del">Delete song</button></div></div></div>
+<div id="trk" hidden><label>Right hand<select id="trR"></select></label><label>Left hand<select id="trL"></select></label><div class="row"><button id="edit">Edit details</button><button id="del">Delete song</button><a class="btn" id="mng" href="#">Manage on GitHub</a></div></div></div>
 <div id="main"><div id="top"><h3 id="ph"></h3><button id="free">Practice freely</button><button class="go" id="cont">Start</button></div><ol id="path"></ol></div>
 </section>
 
@@ -150,7 +155,9 @@ details{position:relative}summary{list-style:none;border-radius:14px;cursor:poin
 dialog{background:#fff;color:var(--deep);border:0;border-radius:24px;width:min(580px,94vw);padding:26px 28px}
 dialog::backdrop{background:#0d2630b0}dialog h3{font-size:28px;margin-bottom:8px}
 dialog ol,dialog ul{padding-left:22px}dialog li{margin:7px 0}dialog a{color:#1765a0;font-weight:700}
-dialog button:not(.go){background:#e8f0f2;color:var(--deep)}dialog .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+dialog button:not(.go){background:#e8f0f2;color:var(--deep)}dialog{color-scheme:light}dialog input:not([type=checkbox]){background:#e8f0f2;color:var(--deep);margin-top:4px}dialog input::placeholder{color:#4d636c}dialog label{display:block;font-weight:600;margin:0 0 12px}dialog a.btn{color:var(--deep)}
+#addd{width:min(760px,94vw)}#addd p{margin:0 0 12px}.two{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}.two section{flex:1 1 270px;background:#f2f7f8;border-radius:18px;padding:16px 18px}.two h4{margin:0 0 4px;font-size:19px}.two .btn,.two button{width:100%;margin-bottom:12px}.two #syn{margin:0;font-size:15px;color:#40565f}.two #syn:empty{display:none}
+dialog .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:1000px){#map{width:170px;height:22px}#trail button span{display:none}#trail button.cur span{display:inline}}
 @media(max-width:700px){#map{display:none}.bar{padding:6px 8px;gap:6px}#pt span{display:none}#pt{flex-basis:60px}#play #trail button{padding:0 9px}#trail button.cur span{display:none}#coach span{font-size:16px;padding:7px 13px}.spd button{width:34px}.spd span{min-width:44px;font-size:14px}.sq{width:42px}}
 @media(max-width:560px){#play .bar:first-of-type{flex-wrap:wrap}}
@@ -176,9 +183,13 @@ dialog button:not(.go){background:#e8f0f2;color:var(--deep)}dialog .row{display:
 <li>Turn on the piano and its Bluetooth. Connect it from inside MIDIWeb, not from the iPad's Bluetooth settings.</li>
 <li>Open this app's own web address in MIDIWeb and tap Connect piano.</li></ol>
 <p>On a computer, use Chrome or Edge with a USB cable. Until a piano is connected, you can tap the keys on screen.</p><div class="row"><button id="hclose">Close</button></div></dialog>
-<dialog id="addd"><h3>Add any song</h3><p>Choose a MIDI file (.mid) of the song. The app cuts it into small parts and makes easier versions for you.</p>
-<ul><li>Look for a <b>piano</b> version. Files with one track for each hand work best.</li><li>If the file has a singer's melody and a band, you can choose which track each hand plays.</li><li>Your songs stay on this device, in this browser.</li></ul>
-<div class="row"><button class="go" id="pick">Choose MIDI files</button><button id="aclose">Cancel</button></div></dialog>
+<dialog id="addd"><h3>Add songs</h3><p>Use MIDI files (.mid). Piano versions with one track for each hand work best. The app makes the lessons and easier versions for you.</p>
+<div class="two"><section><h4>On this device</h4><p>Private. The songs stay in this browser.</p><button class="go" id="pick">Choose files</button></section>
+<section id="ghb"><h4>In my GitHub library</h4><p>Upload once and the songs appear on every device.</p><label>Shelf<input id="shelf" list="shelves2" maxlength="40" autocomplete="off" placeholder="Optional, such as Ballads"></label><datalist id="shelves2"></datalist>
+<a class="btn go" id="ghu" href="#">Upload on GitHub</a><button id="chk">Check for new songs</button><p id="syn" role="status"></p></section></div>
+<ul><li>Name each file <b>Song title - Artist.mid</b> and the app fills in both.</li><li id="ghn">On GitHub, choose your files, then press <b>Commit changes</b>. That library is public, so keep copyrighted songs on this device.</li></ul>
+<div class="row"><button id="aclose">Close</button></div></dialog>
+<dialog id="edd"><form id="edf"><h3>Edit song</h3><label>Title<input id="e_t" maxlength="120" required autocomplete="off"></label><label>Artist<input id="e_b" maxlength="120" autocomplete="off"></label><label>Shelf<input id="e_c" list="shelves2" maxlength="40" autocomplete="off" placeholder="Your songs"></label><div class="row"><button class="go" type="submit">Save</button><button type="button" id="eclose">Cancel</button></div></form></dialog>
 <input id="file" type="file" multiple hidden>
 <script>
 'use strict';
@@ -359,7 +370,7 @@ function readMidi(buf,name){
   const uniq=[],seen={};for(const n of notes){const q=seen[n.p];if(q&&n.on-q.on<.03){q.dur=Math.max(q.dur,n.dur);continue}if(q&&q.on+q.dur>n.on)q.dur=Math.max(.05,n.on-q.on-.02);seen[n.p]=n;uniq.push(n)}
   const cnt={};uniq.forEach(n=>cnt[n.part]=(cnt[n.part]||0)+1);
   const parts=Object.keys(cnt).map((k,j)=>({id:+k,name:names[k>>4]||`Track ${j+1}`,count:cnt[k]}));
-  return{title:name.replace(/\.(midi?|kar)$/i,'').replace(/[_]+/g,' ').trim()||'Untitled',by:'Added by you',parts,flats,bars:bars.map(x=>x-t0),beats:beats.map(x=>x-t0),end:sec(last)-t0,notes:uniq.map(n=>({p:n.p,on:n.on,dur:n.dur,part:n.part}))}}
+  return{...named(name),parts,flats,bars:bars.map(x=>x-t0),beats:beats.map(x=>x-t0),end:sec(last)-t0,notes:uniq.map(n=>({p:n.p,on:n.on,dur:n.dur,part:n.part}))}}
 
 /* Which hand plays what: the tracks the person chose, or a best guess */
 function assign(s){
@@ -371,6 +382,10 @@ function assign(s){
         if(c>1)k+=Math.max(0,q[c-1].p-q[0].p-12)*5;if(q.length-c>1)k+=Math.max(0,q[q.length-1].p-q[c].p-12)*5;if(k<best){best=k;cut=c}}
       q.forEach((n,j)=>{n.hand=j<cut?'L':'R';if(j<cut)ml=ml*.8+n.p*.2;else mr=mr*.8+n.p*.2});ml=Math.min(ml,58);mr=Math.max(mr,60)}}
   s.arr={};s.lv=null;return s}
+
+/* "Song title - Artist.mid" gives both; accents are kept */
+function named(f){const n=f.normalize('NFC').replace(/\.(midi?|kar)$/i,'').replace(/_+/g,' ').trim(),i=n.search(/ [-\u2013\u2014] /);
+  return i>0?{title:n.slice(0,i).trim(),by:n.slice(i+3).trim()||'Added by you'}:{title:n||'Untitled',by:'Added by you'}}
 
 /* ---------- Levels: easier versions made from any song ---------- */
 const LV={
@@ -437,7 +452,7 @@ const got=(id,lvl,key,st)=>mem.p[id]?.[lvl]?.[key]?.[st]||0;
 function give(id,lvl,key,st,n){const o=((mem.p[id]??={})[lvl]??={})[key]??={};o[st]=Math.max(o[st]||0,n);save()}
 const DB=new Promise(r=>{try{const q=indexedDB.open('pianoPractice',1);q.onupgradeneeded=()=>q.result.createObjectStore('songs',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 async function store(mode,fn){const db=await DB;if(!db)return null;return new Promise(r=>{try{const q=fn(db.transaction('songs',mode).objectStore('songs'));q.onsuccess=()=>r(q.result??true);q.onerror=()=>r(null)}catch(e){r(null)}})}
-const bare=s=>({id:s.id,mine:true,title:s.title,by:s.by,parts:s.parts,rh:s.rh,lh:s.lh,flats:s.flats,bars:s.bars,beats:s.beats,end:s.end,notes:s.notes.map(n=>({p:n.p,on:n.on,dur:n.dur,part:n.part}))});
+const bare=s=>({id:s.id,mine:true,cat:s.cat,gh:s.gh,sha:s.sha,title:s.title,by:s.by,parts:s.parts,rh:s.rh,lh:s.lh,flats:s.flats,bars:s.bars,beats:s.beats,end:s.end,notes:s.notes.map(n=>({p:n.p,on:n.on,dur:n.dur,part:n.part}))});
 
 /* ---------- Sound ---------- */
 let ac,master;const bufs={},voices=new Set();
@@ -732,15 +747,20 @@ function library(){show('lib');const box=$('shelves');box.textContent='';
   const last=mem.last&&find(mem.last.id),op=last&&firstOpen(last,mem.last.lvl);
   if(last){$('hh').textContent=last.title;const P=arrange(last,mem.last.lvl).parts;$('hp').textContent=op?`${P[op[0]].whole?'The whole song':'Part '+P[op[0]].no}, ${ST[op[1]].n.toLowerCase()} is next.`:'You finished every step. Play it again, or try a harder version.';$('hgo').textContent=op?'Continue':'Open song'}
   $('hgo').onclick=()=>{const s=last||find('ode');openSong(s,last?mem.last.lvl:'basic');if(last&&op)lesson(...op)};
-  const f=$('filt');f.textContent='';for(const c of['All songs','Ballads','Start here','Seasonal','Classics',...(songs.some(s=>s.mine)?['Your songs']:[])]){const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===cat);b.onclick=()=>{cat=c;library()};f.append(b)}
-  const g=document.createElement('div');g.className='grid';box.append(g);const all=cat==='All songs'||cat==='Your songs';
-  if(all){const b=document.createElement('button');b.className='song add';b.innerHTML=`<span class="cv">${svg('plus')}Add a song</span><b>Any song you like</b><small>From a MIDI file</small>`;b.onclick=()=>$('addd').showModal();g.append(b)}
-  {const l=songs.filter(s=>cat==='All songs'||(cat==='Your songs'?s.mine:s.cat===cat));
-    for(const s of l){const b=document.createElement('button');b.className='song';const lv=mem.lv[s.id],pr=lv?progress(s,lv):0;b.innerHTML=`<span class="cv">${cover(s)}${pr?`<span class="pb"><i style="width:${Math.max(6,pr*100)}%"></i></span>`:''}</span><b></b><small></small>`;b.children[1].textContent=s.title;b.children[2].textContent=s.by;b.onclick=()=>openSong(s);g.append(b)}}}
+  const mineN=songs.filter(s=>s.mine),base=['Ballads','Start here','Seasonal','Classics'],own=[...new Set(mineN.map(s=>s.cat).filter(c=>c&&!base.includes(c)))].sort((a,b)=>a.localeCompare(b)),chips=['All songs',...(mineN.length?['Your songs']:[]),...own,...base];
+  if(!chips.includes(cat))cat='All songs';$('shelves2').innerHTML='';for(const c of[...own,...base]){const o=document.createElement('option');o.value=c;$('shelves2').append(o)}
+  const f=$('filt');f.textContent='';for(const c of chips){const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===cat);b.onclick=()=>{cat=c;library()};f.append(b)}
+  const g=document.createElement('div');g.className='grid';box.append(g);const q=plain($('q').value.trim());
+  const l=songs.filter(s=>(cat==='All songs'||(cat==='Your songs'?s.mine:s.cat===cat))&&(!q||plain(s.title+' '+s.by).includes(q)));
+  if(!q&&(cat==='All songs'||cat==='Your songs')){const b=document.createElement('button');b.className='song add';b.innerHTML=`<span class="cv">${svg('plus')}Add songs</span><b>Any song you like</b><small>From MIDI files</small>`;b.onclick=addOpen;g.append(b)}
+  for(const s of l){const b=document.createElement('button');b.className='song';const lv=mem.lv[s.id],pr=lv?progress(s,lv):0;b.innerHTML=`<span class="cv">${cover(s)}${pr?`<span class="pb"><i style="width:${Math.max(6,pr*100)}%"></i></span>`:''}</span><b></b><small></small>`;b.children[1].textContent=s.title;b.children[2].textContent=s.by;b.onclick=()=>openSong(s);g.append(b)}
+  if(!l.length){const p=document.createElement('p');p.id='none';p.textContent=q?'No song matches that search.':'Nothing on this shelf yet.';g.append(p)}}
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
+function order(){const L=songs.filter(s=>s.mine&&!s.gh).sort((a,b)=>a.id<b.id?1:-1),R=songs.filter(s=>s.gh).sort((a,b)=>a.title.localeCompare(b.title));songs=[...L,...R,...songs.filter(s=>!s.mine)]}
 function openSong(s,lvl){S.raw=s;const ls=levels(s);S.lvl=ls.includes(lvl||mem.lv[s.id])?lvl||mem.lv[s.id]:ls[0];toSong()}
 function toSong(){if(S.on)pause();const s=S.raw;show('song');S.song=null;$('sc').innerHTML=cover(s);$('sn').textContent=s.title;$('sb').textContent=s.by;
   const f=$('lv');f.innerHTML='<legend>Choose your version</legend>';for(const k of levels(s)){const l=document.createElement('label');l.innerHTML=`<input type="radio" name="lvl" value="${k}"${k===S.lvl?' checked':''}><b>${LV[k].n}</b><span>${LV[k].d}</span>`;l.firstChild.onchange=()=>{S.lvl=k;mem.lv[s.id]=k;save();path()};f.append(l)}
-  $('trk').hidden=!s.mine;if(s.mine){$('del').textContent='Delete song';for(const[id,k]of[['trR','rh'],['trL','lh']]){const e=$(id);e.textContent='';const o=(v,t)=>{const x=document.createElement('option');x.value=v;x.textContent=t;e.append(x)};o('auto','Choose for me');s.parts.forEach(p=>o(p.id,`${p.name} (${p.count} notes)`));if(k==='lh')o('none','Nothing');e.value=s.rh==null?'auto':s[k]==null?'none':s[k];e.parentNode.hidden=s.parts.length<2}}
+  $('trk').hidden=!s.mine;if(s.mine){$('del').textContent='Delete song';$('del').hidden=$('edit').hidden=!!s.gh;$('mng').hidden=!s.gh||!GH;if(s.gh&&GH)$('mng').href=GH.web+'/blob/main/'+enc(s.id.slice(2));for(const[id,k]of[['trR','rh'],['trL','lh']]){const e=$(id);e.textContent='';const o=(v,t)=>{const x=document.createElement('option');x.value=v;x.textContent=t;e.append(x)};o('auto','Choose for me');s.parts.forEach(p=>o(p.id,`${p.name} (${p.count} notes)`));if(k==='lh')o('none','Nothing');e.value=s.rh==null?'auto':s[k]==null?'none':s[k];e.parentNode.hidden=s.parts.length<2}}
   path();$('main').scrollTop=0;document.querySelector('#path .now')?.scrollIntoView({block:'nearest'})}
 function path(){const s=S.raw,a=arrange(s,S.lvl),op=firstOpen(s,S.lvl),n=a.parts.filter(p=>!p.whole).length;
   $('ph').textContent=op?(n>1?`${n} short parts, then the whole song`:'One short part'):'Finished. Well played!';$('cont').textContent=!op?'Play the whole song':progress(s,S.lvl)?'Continue':'Start';
@@ -788,12 +808,47 @@ document.querySelectorAll('.midi').forEach(b=>b.onclick=()=>connect());$('hclose
 $('trR').onchange=$('trL').onchange=async e=>{const s=S.raw,r=$('trR').value,l=$('trL').value;if(e.target.value==='auto'){s.rh=s.lh=null}else{s.rh=r==='auto'?s.parts.find(p=>String(p.id)!==l)?.id??s.parts[0].id:+r;s.lh=l==='auto'||l==='none'?null:+l}
   assign(s);if(!s.notes.some(n=>n.hand==='R')){s.rh=s.lh=null;assign(s)}await store('readwrite',o=>o.put(bare(s)));S.k='';openSong(s,S.lvl)};
 $('del').onclick=async()=>{const b=$('del');if(b.textContent==='Delete song'){b.textContent='Tap again to delete';return}const s=S.raw;await store('readwrite',o=>o.delete(s.id));songs=songs.filter(x=>x!==s);if(mem.last?.id===s.id)delete mem.last;save();library()};
-$('file').onchange=async e=>{$('addd').close();const good=[],bad=[];let kept=true;
-  for(const f of e.target.files){try{const s=assign(readMidi(await f.arrayBuffer(),f.name));s.id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);s.mine=true;s.rh=s.lh=null;levels(s);
+$('file').onchange=async e=>{$('addd').close();const good=[],bad=[];let kept=true,k=0;
+  for(const f of e.target.files){try{const s=assign(readMidi(await f.arrayBuffer(),f.name));s.id='m'+Date.now().toString(36)+String(k++).padStart(3,'0');s.mine=true;s.rh=s.lh=null;levels(s);
       if(!await store('readwrite',o=>o.put(bare(s))))kept=false;songs.unshift(s);good.push(s)}catch(x){bad.push(`${f.name} ${x instanceof RangeError?'is damaged':x.message}`)}}
-  e.target.value='';library();const m=$('msg');m.textContent=[good.length>1&&`Added ${good.length} songs.`,!kept&&'This browser would not save them, so they will be gone when you close the page.',bad.length&&`Could not add: ${bad.join('; ')}.`].filter(Boolean).join(' ');m.hidden=!m.textContent;if(good.length===1&&!bad.length&&kept)openSong(good[0])};
+  e.target.value='';order();if(good.length>1)cat='Your songs';library();tell([good.length>1&&`Added ${good.length} songs.`,!kept&&'This browser would not save them, so they will be gone when you close the page.',bad.length&&`Could not add: ${bad.join('; ')}.`]);if(good.length===1&&!bad.length&&kept)openSong(good[0])};
+function tell(a){const m=$('msg');m.textContent=a.filter(Boolean).join(' ');m.hidden=!m.textContent}
+
+/* ---------- Shared library: every MIDI file in the "songs" folder of this site's GitHub repository ---------- */
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+const GH=(()=>{const m=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);if(!m)return null;const r=m[1]+'/'+(location.pathname.split('/')[1]||location.hostname);return{web:'https://github.com/'+r,api:'https://api.github.com/repos/'+r+'/git/',raw:'https://raw.githubusercontent.com/'+r+'/main/'}})();
+async function blobSha(buf){const h=new TextEncoder().encode(`blob ${buf.byteLength}\0`),a=new Uint8Array(h.length+buf.byteLength);a.set(h);a.set(new Uint8Array(buf),h.length);return[...new Uint8Array(await crypto.subtle.digest('SHA-1',a))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function ghFile(f){ // the plain copy can lag a few minutes behind, so check it is the listed version
+  try{const r=await fetch(GH.raw+enc(f.path));if(r.ok){const b=await r.arrayBuffer();if(await blobSha(b)===f.sha)return b}}catch(e){}
+  const r=await fetch(GH.api+'blobs/'+f.sha,{headers:{Accept:'application/vnd.github.raw'}});if(!r.ok)throw Error('download');return r.arrayBuffer()}
+let busy=false;
+async function sync(){if(!GH||busy)return;busy=true;const say=t=>$('syn').textContent=t,bad=[],fresh=[];let gone=0,miss=0;$('chk').disabled=true;say('Checking your GitHub library.');mem.bad??={};
+  try{const r=await fetch(GH.api+'trees/main?recursive=1',{cache:'no-store'});if(!r.ok)throw Error(r.status);
+    const list=(await r.json()).tree.filter(f=>f.type==='blob'&&/^songs\/.+\.(midi?|kar)$/i.test(f.path)),want=new Set(list.map(f=>'g:'+f.path));
+    for(const s of songs.filter(s=>s.gh&&!want.has(s.id))){gone++;await store('readwrite',o=>o.delete(s.id))}
+    songs=songs.filter(s=>!s.gh||want.has(s.id));
+    const todo=list.filter(f=>find('g:'+f.path)?.sha!==f.sha);let done=0;
+    const one=async f=>{const id='g:'+f.path,p=f.path.split('/'),name=p[p.length-1];
+      if(mem.bad[id]===f.sha){bad.push(name);return}
+      let buf;try{buf=await ghFile(f)}catch(e){miss++;return}
+      try{const s=readMidi(buf,name),old=find(id),ok=k=>old&&s.parts.some(x=>x.id===old[k])?old[k]:null;s.rh=ok('rh');s.lh=ok('lh');assign(s);Object.assign(s,{id,mine:true,gh:true,sha:f.sha,cat:p.length>2?p[1].normalize('NFC'):''});levels(s);
+        songs=songs.filter(x=>x.id!==id);songs.push(s);fresh.push(s);delete mem.bad[id];await store('readwrite',o=>o.put(bare(s)))}
+      catch(e){mem.bad[id]=f.sha;bad.push(name)}
+      done++;if(todo.length>3)say(`Getting song ${done} of ${todo.length}.`)};
+    for(let i=0;i<todo.length;i+=4)await Promise.all(todo.slice(i,i+4).map(one));
+    order();save();const n=songs.filter(s=>s.gh).length;
+    say([fresh.length?`${fresh.length} new ${fresh.length===1?'song':'songs'} added.`:'Up to date.',`${n} in your GitHub library.`,bad.length&&`Could not read: ${bad.join(', ')}.`,miss&&`${miss} could not be downloaded. Try again later.`].filter(Boolean).join(' '));
+    if((fresh.length||gone)&&!$('lib').hidden){library();if(fresh.length)tell([fresh.length===1?`New from GitHub: ${fresh[0].title}.`:`${fresh.length} new songs from GitHub.`])}}
+  catch(e){say(e.message==='403'||e.message==='429'?'GitHub is limiting checks right now. Try again in an hour.':'Could not reach GitHub. Your saved songs still work.')}
+  busy=false;$('chk').disabled=false}
+function shelfLink(){const c=$('shelf').value.trim().replace(/[\\/:*?"<>|#%]+/g,' ').replace(/^\.+/,'').trim();if(GH)$('ghu').href=GH.web+'/upload/main/songs'+(c&&c!=='Your songs'?'/'+encodeURIComponent(c):'')}
+function addOpen(){$('ghb').hidden=$('ghn').hidden=!GH;$('shelf').value=['All songs','Your songs'].includes(cat)?'':cat;shelfLink();$('addd').showModal()}
+$('shelf').oninput=shelfLink;$('chk').onclick=sync;$('add2').onclick=addOpen;$('q').oninput=()=>library();
+$('edit').onclick=()=>{const s=S.raw;$('e_t').value=s.title;$('e_b').value=s.by==='Added by you'?'':s.by;$('e_c').value=s.cat||'';$('edd').showModal()};$('eclose').onclick=()=>$('edd').close();
+$('edf').onsubmit=async e=>{e.preventDefault();const s=S.raw,c=$('e_c').value.trim();s.title=$('e_t').value.trim()||s.title;s.by=$('e_b').value.trim()||'Added by you';s.cat=['All songs','Your songs'].includes(c)?'':c;$('edd').close();await store('readwrite',o=>o.put(bare(s)));toSong()};
 const RO=new ResizeObserver(()=>{if(!$('play').hidden)size()});RO.observe($('stage'));
 library();requestAnimationFrame(frame);
-store('readonly',o=>o.getAll()).then(a=>{if(Array.isArray(a)&&a.length){songs=[...a.reverse().filter(s=>s.parts).map(assign),...songs];if(!$('lib').hidden)library()}});
+store('readonly',o=>o.getAll()).then(a=>{if(Array.isArray(a)&&a.length){songs=[...a.filter(s=>s.parts).map(assign),...songs];order();if(!$('lib').hidden)library()}sync()});
+addEventListener('pageshow',e=>{if(e.persisted)sync()});
 if(navigator.requestMIDIAccess&&navigator.permissions)navigator.permissions.query({name:'midi'}).then(p=>{if(p.state==='granted')connect(true)}).catch(()=>{});
 </script></body></html>
