@@ -14,7 +14,7 @@ On an iPad, use the MIDIWeb Browser app to connect a Bluetooth MIDI piano.
 - **Songs:** the song library and your own MIDI files, with a look inside each song: key, chord loop, repeats and the hardest bars.
 - **Notebook:** every idea you have learned, answers to common questions, and a search.
 
-**Two languages.** The whole app, every lesson included, is in English and Vietnamese. In Vietnamese, Mai speaks with her own computer-made voice: about 9,900 short sound files in the `voice` folder, loaded one by one when she needs them. You can choose how she addresses you, how lively she is, and whether she tells jokes.
+**Two languages.** The whole app, every lesson included, is in English and Vietnamese. In Vietnamese, Mai speaks with her own computer-made voice: about 13,400 short sound files in the `voice` folder, loaded one by one when she needs them. You can choose how she addresses you, how loud and how lively she is, and whether she tells jokes. She says the lines she needs often in several different ways (`VAR` in the code holds them). If you can't hear her, open "Mai's voice and mood" and run the sound test: on an iPad, Silent Mode or a low volume is the usual reason.
 
 Progress is saved in the browser you use. The lesson texts and exercises were written for this app; traditional tunes, Bach, Mozart, Beethoven, Chopin, Joplin and Hanon are in the public domain.
 
