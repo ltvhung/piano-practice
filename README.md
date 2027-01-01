@@ -1,6 +1,6 @@
 # Piano practice
 
-A piano teacher in the browser: 163 lessons from the first key to your own pop arrangements, a chord trainer, sight-reading pages, games, and easy versions of every song. It listens to the piano over MIDI and gives tips before, during and after you play.
+A piano teacher in the browser. Mai, the teacher in the app, plans each day, gives the reason for every lesson, listens to the piano over MIDI, corrects what she hears and comes back to it later. Behind her are 192 lessons, 105 explained ideas of music theory and practice, a chord trainer, sight-reading pages, games, and easy versions of every song.
 
 Open it at https://ltvhung.github.io/piano-practice/
 
@@ -8,9 +8,11 @@ On an iPad, use the MIDIWeb Browser app to connect a Bluetooth MIDI piano.
 
 ## What is inside
 
-- **Learn:** 27 units with 163 short lessons in five stages, plus a warm-up that brings back what is due for review.
+- **Today:** a plan for the day with a reason for each part, nine skills the teacher keeps an ear on, and her advice on what to practise and which song you are ready for. She works by fixed rules, in your browser; nothing you play is sent anywhere.
+- **Lessons:** 32 units with 192 lessons in five stages. Each one explains why it works, lets you find out and build things yourself, and asks you again days later. A check at the end of every unit.
 - **Practice:** 42 chords, a backing builder (key, chord loop, left and right hand), scales in every major and minor key, broken chords, Hanon 1 to 20, twelve levels of sight-reading pages that never repeat, and six games.
-- **Songs:** the song library and your own MIDI files.
+- **Songs:** the song library and your own MIDI files, with a look inside each song: key, chord loop, repeats and the hardest bars.
+- **Notebook:** every idea you have learned, answers to common questions, and a search.
 
 Progress is saved in the browser you use. The lesson texts and exercises were written for this app; traditional tunes, Bach, Mozart, Beethoven, Chopin, Joplin and Hanon are in the public domain.
 
